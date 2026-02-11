@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<title>Voltando do Passado — Desextinção</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+:root{
+  --bg:#05070c; --card:#0d1425; --gold:#ffd26a; --txt:#ffffff; --muted:#cbd5e1;
+}
+*{box-sizing:border-box}
+html,body{margin:0; background:var(--bg); color:var(--txt); font-family:Segoe UI, Arial, sans-serif;}
+a{color:var(--gold); text-decoration:none}
+nav{
+  position:fixed; top:0; width:100%; z-index:10;
+  background:rgba(0,0,0,.85); backdrop-filter: blur(6px);
+  display:flex; gap:18px; justify-content:center; padding:12px 10px;
+}
+nav a{font-weight:700}
+header.hero{
+  min-height:100vh; display:grid; place-items:center; text-align:center;
+  background:
+    linear-gradient(180deg, rgba(0,0,0,.4), rgba(0,0,0,.85)),
+    url("mammoth.jpg") center/cover no-repeat;
+}
+.hero h1{font-size:clamp(40px,6vw,72px); margin:0; letter-spacing:3px; text-shadow:0 10px 30px #000}
+.hero p{color:var(--muted); max-width:700px}
+.btn{background:var(--gold); color:#000; border:0; padding:12px 18px; border-radius:10px; font-weight:800; cursor:pointer}
+section{
+  min-height:80vh; padding:120px 8% 80px; border-bottom:1px solid #1f2937;
+  opacity:0; transform:translateY(24px); transition:all .9s ease;
+}
+section.visible{opacity:1; transform:none}
+h2{color:var(--gold); font-size:clamp(26px,4vw,40px)}
+.card{
+  background:var(--card); border-radius:14px; padding:20px; box-shadow:0 20px 40px rgba(0,0,0,.35)
+}
+.grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:18px}
+.video-wrap{aspect-ratio:16/9; background:#000; border-radius:14px; overflow:hidden}
+video{width:100%; height:100%}
+figure{margin:0}
+figcaption{font-size:14px; color:var(--muted); margin-top:8px}
+.parallax{
+  background:url("tundra.jpg") center/cover fixed no-repeat;
+  border-radius:16px; min-height:320px
+}
+footer{padding:80px 8%; text-align:center; color:#a1a1aa}
+.small{font-size:13px; color:#a1a1aa}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <a href="#inicio">Início</a>
+  <a href="#video">Vídeo</a>
+  <a href="#ciencia">Ciência</a>
+  <a href="#galeria">Galeria</a>
+  <a href="#graficos">Gráficos</a>
+  <a href="#capitulos">Capítulos</a>
+  <a href="#creditos">Créditos</a>
+</nav>
+
+<header id="inicio" class="hero">
+  <div>
+    <h1>VOLTANDO DO PASSADO</h1>
+    <p>A Busca Pela Vida Extinta — uma experiência interativa sobre desextinção, genética e o futuro da biodiversidade.</p>
+    <button class="btn" onclick="document.getElementById('video').scrollIntoView({behavior:'smooth'})">Assistir</button>
+  </div>
+</header>
+
+<section id="video">
+  <h2>🎥 Documentário</h2>
+ <div class="video-wrap card">
+  <iframe 
+    width="100%" 
+    height="100%" 
+    src="https://www.youtube.com/embed/i_L5aBGVitU"
+    title="Voltando do Passado"
+    frameborder="0"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+    allowfullscreen>
+  </iframe>
+</div>
+<p class="small">
+  <a href="https://youtu.be/i_L5aBGVitU?si=HTRudtdmwSOsEHpp" target="_blank">
+    Assistir diretamente no YouTube
+  </a>
+</p>
+
+</section>
+
+<section id="ciencia">
+  <h2>🧬 Base Científica</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Genômica & Edição</h3>
+      <p>Sequenciamento de DNA antigo permite identificar genes-chave; ferramentas de edição (como CRISPR) possibilitam inserir ou ajustar esses genes em organismos vivos relacionados.</p>
+    </div>
+    <div class="card">
+      <h3>Tecnologias Reprodutivas</h3>
+      <p>iPSCs, biobancos e técnicas de reprodução assistida ampliam a preservação genética e a criação de embriões experimentais.</p>
+    </div>
+    <div class="card">
+      <h3>Reintrodução & Rewilding</h3>
+      <p>Espécies (ou proxies) podem restaurar processos ecológicos, desde que habitat, riscos e monitoramento sejam planejados.</p>
+    </div>
+  </div>
+  <div class="parallax" aria-hidden="true"></div>
+</section>
+
+<section id="galeria">
+  <h2>🖼️ Galeria Científica</h2>
+  <div class="grid">
+    <figure class="card">
+      <img src="imagens/mamute lanoso.jpg" alt="Mamute" style="width:100%; border-radius:10px">
+      <figcaption>Mamute-lanoso — reconstrução artística baseada em fósseis, genética e ecologia da Era do Gelo.</figcaption>
+    </figure>
+    <figure class="card">
+      <img src="imagens/Tilacino.jpg" alt="Tilacino" style="width:100%; border-radius:10px">
+      <figcaption>Tigre-da-Tasmânia (Tilacino) — predador marsupial extinto da Austrália.</figcaption>
+    </figure>
+    <figure class="card">
+      <img src="imagens/Dôdo.jpg" alt="Dodô" style="width:100%; border-radius:10px">
+      <figcaption>Dodô — ave não voadora extinta da ilha Maurício.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="graficos">
+  <h2>📊 Gráficos</h2>
+  <div class="grid">
+    <div class="card">
+      <canvas id="impactTech"></canvas>
+    </div>
+    <div class="card">
+      <canvas id="biodiv"></canvas>
+    </div>
+  </div>
+</section>
+
+<section id="capitulos">
+  <h2>🧭 Capítulos</h2>
+  <div class="grid">
+    <div class="card">1) O que é Desextinção</div>
+    <div class="card">2) DNA Antigo e Edição Genética</div>
+    <div class="card">3) Mamute, Dodô e Tilacino</div>
+    <div class="card">4) Restauração Ecológica</div>
+    <div class="card">5) Riscos e Ética</div>
+    <div class="card">6) O Futuro</div>
+  </div>
+</section>
+
+<section id="creditos">
+  <h2>🎬 Créditos</h2>
+  <div class="card">
+    <p><strong>Produção, Roteiro e Direção</strong><br>Miguel Roberto Gomes de Almeida</p>
+    <p><strong>Ferramentas</strong><br>CapCut, DaVinci Resolve, Audacity, Blender, IA generativa</p>
+    <p class="small">Obra educativa baseada em conhecimento científico atual e reconstruções artísticas.</p>
+  </div>
+</section>
+
+<footer>
+  <p>VOLTANDO DO PASSADO © 2026</p>
+  <p class="small">O futuro da vida está sendo escrito agora.</p>
+</footer>
+
+<script>
+// animações ao rolar
+const secs=[...document.querySelectorAll("section")];
+const onScroll=()=>secs.forEach(s=>{
+  const t=s.getBoundingClientRect().top;
+  if(t<window.innerHeight-120) s.classList.add("visible");
+});
+window.addEventListener("scroll", onScroll); onScroll();
+
+// gráficos
+new Chart(document.getElementById("impactTech"),{
+  type:"bar",
+  data:{labels:["Genômica","Biobancos","Reprodução","IA"],
+  datasets:[{label:"Impacto tecnológico", data:[90,75,80,85]}]}
+});
+new Chart(document.getElementById("biodiv"),{
+  type:"line",
+  data:{labels:["1900","1950","2000","2025"],
+  datasets:[{label:"Perda relativa de espécies", data:[10,30,60,90], tension:.3}]}
+});
+</script>
+
+</body>
+</html>
